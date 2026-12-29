@@ -25,4 +25,4 @@ registerPlugins(app)
 app.mount('#app')
 
 // 等第一次導覽完成 (網址補上 #/ 之後) 才載入，避免首頁被算兩次
-router.isReady().then(startAnalytics)
+router.isReady().then(() => startAnalytics(router))

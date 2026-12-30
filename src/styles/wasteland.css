@@ -1,0 +1,67 @@
+/* ===== styles/wasteland.css：全站共用的蒸氣龐克樣式 (在 main.js 載入) ===== */
+
+/* 整個網站使用襯線字體，有舊時代的感覺 */
+.v-application {
+  font-family: Georgia, 'Noto Serif TC', 'PMingLiU', serif;
+}
+
+/* 荒漠背景：固定在最底層 */
+.wasteland-bg {
+  /* 固定不跟著捲動 */
+  position: fixed;
+  /* 上下左右都貼齊視窗 */
+  inset: 0;
+  /* 先蓋一層半透明深色讓文字清楚，下面才是圖片 */
+  background:
+    linear-gradient(rgba(20, 12, 6, 0.45), rgba(20, 12, 6, 0.6)),
+    url('@/assets/desert.webp') center bottom / cover;
+}
+
+/* 主要內容要疊在背景和粒子上面 */
+.v-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* 生鏽鐵板：上方選單和頁尾 */
+.iron-bar {
+  /* 由上到下的金屬漸層 */
+  background: linear-gradient(#3b2a1c, #1f150d) !important;
+  /* 黃銅色邊框 */
+  border-block: 3px solid #a67c35 !important;
+}
+
+/* 鉚釘鐵板面板：事項頁、設定頁、時間顯示 */
+.panel {
+  /* 半透明深色底 */
+  background: rgba(30, 21, 14, 0.9);
+  /* 黃銅框 */
+  border: 4px solid #a67c35;
+  border-radius: 6px;
+  /* 陰影 */
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.7),
+    0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* 面板裡的表格不要有自己的底色 */
+.panel .v-table {
+  background: transparent;
+}
+
+/* 黃銅圓按鈕 */
+.brass-btn {
+  /* 左上亮、右下暗，像凸起的金屬 */
+  background: radial-gradient(circle at 35% 30%, #f3d58a, #a67c35 55%, #5e411a) !important;
+  /* 圖示用深色 */
+  color: #1d140d !important;
+  /* 深色外框 */
+  border: 3px solid #2a1c0f;
+  /* 按鈕之間留空隙 */
+  margin: 0 8px;
+}
+
+/* 頁尾的連結改成黃銅色 */
+.iron-bar a {
+  color: #d9a94f;
+}

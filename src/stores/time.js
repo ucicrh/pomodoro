@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 export const useTimeStore = defineStore(
   'time',
@@ -9,6 +9,9 @@ export const useTimeStore = defineStore(
 
     const timeLeft = ref(TIME)
     const isBreakTime = ref(false)
+
+    // 這一回合的總秒數，壓力錶用它算指針位置
+    const totalTime = computed(() => (isBreakTime.value ? TIME_BREAK : TIME))
 
     // 用傳入的結束時間重新計算剩餘秒數
     const updateTimeLeft = (endTime) => {
@@ -29,6 +32,7 @@ export const useTimeStore = defineStore(
     return {
       timeLeft,
       isBreakTime,
+      totalTime,
       updateTimeLeft,
       resetTimeLeft,
       toggleBreak,

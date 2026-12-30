@@ -17,6 +17,7 @@ import App from './App.vue'
 
 // Styles
 import 'unfonts.css'
+import '@/styles/wasteland.css'
 
 const app = createApp(App)
 

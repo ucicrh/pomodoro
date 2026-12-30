@@ -93,9 +93,10 @@ defineProps({
 
 <style scoped>
 svg {
-  width: 100px;
-  height: 150px;
-  filter: drop-shadow(0px 0px 5px yellow);
+  width: min(14vw, 56px, 6vh);
+  height: auto;
+  margin: 0 3px;
+  filter: drop-shadow(0px 0px 6px #ff7a00);
 }
 
 rect,

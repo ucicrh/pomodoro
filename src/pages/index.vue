@@ -1,13 +1,27 @@
 <template>
   <v-container>
     <v-row>
+      <!-- 黃銅壓力錶 -->
       <v-col class="d-flex justify-center" cols="12">
-        <digit-number
-          v-for="(text, idx) in timeLeftText"
-          :key="idx"
-          color="white"
-          :data="text"
-        ></digit-number>
+        <div class="machine">
+          <pressure-gauge
+            class="main-gauge"
+            :time-left="time.timeLeft"
+            :title="time.isBreakTime ? '休息' : '工作'"
+            :total-time="time.totalTime"
+          />
+        </div>
+      </v-col>
+
+      <v-col class="d-flex justify-center" cols="12">
+        <div class="panel d-flex justify-center px-4 py-2">
+          <digit-number
+            v-for="(text, idx) in timeLeftText"
+            :key="idx"
+            color="#ffb347"
+            :data="text"
+          ></digit-number>
+        </div>
       </v-col>
 
       <v-col class="text-center" cols="12">
@@ -21,6 +35,7 @@
           2. 沒有目前事項也沒有未完成事項
         -->
         <v-btn
+          class="brass-btn"
           :disabled="
             status === STATUS.COUNTING || (list.currentItem.length === 0 && list.items.length === 0)
           "
@@ -32,6 +47,7 @@
           1. 不是倒數中，因為只有倒數中才能暫停
         -->
         <v-btn
+          class="brass-btn"
           :disabled="status !== STATUS.COUNTING"
           icon="mdi-pause"
           @click="onPauseClick"
@@ -41,6 +57,7 @@
           1. 目前沒有事項，因為有事項才能跳過
         -->
         <v-btn
+          class="brass-btn"
           :disabled="list.currentItem.length === 0"
           icon="mdi-skip-next"
           @click="finish"
@@ -54,6 +71,7 @@
 import { useWebNotification } from '@vueuse/core'
 import { computed, ref } from 'vue'
 import DigitNumber from '@/components/DigitNumber.vue'
+import PressureGauge from '@/components/PressureGauge.vue'
 import { useListStore } from '@/stores/list'
 import { useSettingsStore } from '@/stores/settings'
 import { useTimeStore } from '@/stores/time'
@@ -156,6 +174,18 @@ const onPauseClick = () => {
   status.value = STATUS.PAUSE
 }
 </script>
+
+<style scoped>
+.machine {
+  width: 100%;
+  /* 最寬 400px；螢幕比較矮時跟著高度縮小 */
+  max-width: min(400px, 40vh);
+}
+
+.main-gauge {
+  display: block;
+}
+</style>
 
 <route lang="yaml">
 meta:

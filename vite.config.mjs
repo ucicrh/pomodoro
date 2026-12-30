@@ -73,8 +73,8 @@ export default defineConfig({
             type: 'image/png',
           },
         ],
-        theme_color: '#F44336',
-        background_color: '#F44336',
+        theme_color: '#1F150D',
+        background_color: '#1F150D',
         // 顯示模式
         // https://web.dev/articles/add-manifest?hl=zh-tw#display
         display: 'standalone',

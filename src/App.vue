@@ -1,6 +1,10 @@
 <template>
   <v-app>
-    <v-app-bar color="primary">
+    <!-- 荒漠背景與互動粒子 -->
+    <div class="wasteland-bg"></div>
+    <particle-background />
+
+    <v-app-bar class="iron-bar">
       <v-container class="d-flex align-center">
         <v-app-bar-title>番茄鐘</v-app-bar-title>
 
@@ -24,7 +28,7 @@
       </router-view>
     </v-main>
 
-    <v-footer app class="justify-center">
+    <v-footer app class="justify-center iron-bar">
       <a
         href="https://www.flaticon.com/free-icons/pomodoro-technique"
         title="pomodoro technique icons"
@@ -36,6 +40,8 @@
 </template>
 
 <script setup>
+import ParticleBackground from '@/components/ParticleBackground.vue'
+
 const links = [
   { icon: 'mdi-home', to: '/', text: '首頁' },
   { icon: 'mdi-format-list-checkbox', to: '/list', text: '事項' },

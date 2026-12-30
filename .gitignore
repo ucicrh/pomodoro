@@ -27,6 +27,5 @@ dev-dist
 
 *.tsbuildinfo
 
-# PWA 開發模式產生的檔案與系統暫存檔
-dev-dist
+# 系統暫存檔
 Thumbs.db

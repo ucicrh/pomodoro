@@ -52,7 +52,7 @@
 
 <script setup>
 import { useWebNotification } from '@vueuse/core'
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import DigitNumber from '@/components/DigitNumber.vue'
 import { useListStore } from '@/stores/list'
 import { useSettingsStore } from '@/stores/settings'

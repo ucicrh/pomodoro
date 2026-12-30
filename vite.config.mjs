@@ -47,6 +47,9 @@ export default defineConfig({
         // 要快取哪些檔案
         // 設定成所有資料夾的所有檔案
         globPatterns: ['**/*'],
+        // 不預先快取的檔案
+        // 啟動畫面只有 iOS 安裝時用得到；支援 PWA 的瀏覽器只會下載 woff2 字型
+        globIgnores: ['**/splash_screens/**', '**/*.{eot,ttf,woff}'],
         // 是否要忽略網址參數，這兩個路徑網址參數不同，會被當成是不同檔案
         // a.jpg?fbclid=123
         // a.jpg?fbclid=456
@@ -54,7 +57,7 @@ export default defineConfig({
         ignoreURLParametersMatching: [/.*/],
       },
       // Android 的 PWA 設定
-      // 自動產生 site.webmanifest 檔
+      // 自動產生 manifest.webmanifest 檔
       manifest: {
         name: '番茄鐘',
         short_name: '番茄鐘',
